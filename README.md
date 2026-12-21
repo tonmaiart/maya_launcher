@@ -88,7 +88,7 @@ Tool plugins write to this bridge during their registration using `api.project_p
 1. Diagnostic `print()` statements.
 2. Pre-open MEL code (`pre_open_mel`).
 3. `setProject "<repo_root>"`.
-4. `file -open -force "<scene_path>"` (if opening a scene file).
+4. `file -open -force "<scene_path>"` (if opening a scene file), inside `catch()`: Maya raises an error for a scene that opens with problems (no Arnold, a broken reference), and without it step 5 never runs and the tools' menus are missing.
 5. Post-open MEL code (`post_open_mel`).
 
 

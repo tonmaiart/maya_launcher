@@ -102,9 +102,11 @@ def _build_launch_commands(
     # 3. Set Project
     mel_parts.append(f'setProject "{_mel_string(repo_root)}";')
 
-    # 4. Open Scene (if launching with a file)
+    # 4. Open Scene (if launching with a file). In catch(): Maya reports an error for a scene
+    # that opened with problems (no Arnold, a broken reference), and that would skip step 5,
+    # so no tool would register its menu.
     if scene_path is not None:
-        mel_parts.append(f'file -open -force "{_mel_string(scene_path)}";')
+        mel_parts.append(f'catch(`file -open -force "{_mel_string(scene_path)}"`);')
 
     # 5. Post-open MEL commands
     if post_mel_parts:
